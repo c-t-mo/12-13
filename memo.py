@@ -1,21 +1,38 @@
-# main.py (ver2)
+# main.py (ver3)
 
 print("=== Simple Calculator ===")
 
-a = int(input("Enter first number: "))
-b = int(input("Enter second number: "))
+while True:
+    print("\n1: Calculate")
+    print("0: Exit")
 
-op = input("Choose operator (+, -, *, /): ")
+    choice = input("Select: ")
 
-if op == "+":
-    result = a + b
-elif op == "-":
-    result = a - b
-elif op == "*":
-    result = a * b
-elif op == "/":
-    result = a / b if b != 0 else "Error: division by zero"
-else:
-    result = "Invalid operator"
+    if choice == "0":
+        print("Bye!")
+        break
 
-print("Result =", result)
+    if choice == "1":
+        try:
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+            op = input("Operator (+, -, *, /): ")
+
+            if op == "+":
+                result = a + b
+            elif op == "-":
+                result = a - b
+            elif op == "*":
+                result = a * b
+            elif op == "/":
+                if b == 0:
+                    result = "Error: division by zero"
+                else:
+                    result = a / b
+            else:
+                result = "Invalid operator"
+
+            print("Result =", result)
+
+        except ValueError:
+            print("Error: please enter valid numbers")
