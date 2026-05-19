@@ -5,7 +5,8 @@ while True:
     print("1. タスク追加")
     print("2. タスク表示")
     print("3. タスク削除")
-    print("4. 終了")
+    print("4. タスク削除")
+    print("5. 終了")
 
     choice = input("選択してください: ")
 
@@ -27,9 +28,17 @@ while True:
 
         if 1 <= delete_num <= len(tasks):
             removed = tasks.pop(delete_num - 1)
-            print(f"{removed} を削除しました")
-
+            
     elif choice == "4":
+        task = input("タスク名: ")
+
+        if task.strip() == "":
+            print("空のタスクは追加できません")
+        else:
+        tasks.append(task)
+            print("タスクを追加しました")
+
+    elif choice == "5":
         print("終了します")
         break
 
