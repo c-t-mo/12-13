@@ -1,7 +1,9 @@
 tasks = []
 
 while True:
-    print("\n=== ToDo App ===")
+    print("======================")
+    print("      ToDo App       ")
+    print("======================")
     print("1. タスク追加")
     print("2. タスク表示")
     print("3. タスク削除")
